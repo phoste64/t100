@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3 uid="uid://b1613nkn1usje"]
 
 [ext_resource type="Texture2D" uid="uid://yytydi3ttct6" path="res://assets/Tiny RPG Character Asset Pack -Demo Soldier&Orc/Tiny RPG Character Asset Pack -Demo Soldier&Orc/Soldier/Soldier.png" id="1_3vyb7"]
-[ext_resource type="Script" uid="uid://dtwet203u3g6m" path="res://scenes/player.gd" id="1_g2els"]
+[ext_resource type="Script" uid="uid://dtwet203u3g6m" path="res://player.gd" id="1_g2els"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -58,8 +58,8 @@ radius = 5.0
 height = 16.0
 
 [node name="Player" type="CharacterBody2D"]
-collision_layer = 2
-collision_mask = 2
+collision_layer = 3
+collision_mask = 3
 script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://b8jcngtxe4i3o"]
+
+[ext_resource type="Script" uid="uid://ddshjtiogw7mc" path="res://scripts/killzone.gd" id="1_wtcfe"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_wtcfe")
