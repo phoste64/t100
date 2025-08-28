@@ -1,6 +1,7 @@
-[gd_scene load_steps=11 format=3 uid="uid://dmvgh2ma7glk1"]
+[gd_scene load_steps=12 format=3 uid="uid://dmvgh2ma7glk1"]
 
 [ext_resource type="Texture2D" uid="uid://cajogpgffmwt1" path="res://assets/Tiny RPG Character Asset Pack -Demo Soldier&Orc/Tiny RPG Character Asset Pack -Demo Soldier&Orc/Orc/Orc.png" id="1_bfp0d"]
+[ext_resource type="Script" uid="uid://mbswd863rdvq" path="res://orc.gd" id="1_hu8b3"]
 [ext_resource type="PackedScene" uid="uid://bk3gbc8660gy" path="res://scenes/kilzone.tscn" id="2_hu8b3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s5mlm"]
@@ -58,15 +59,25 @@ radius = 5.0
 height = 16.0
 
 [node name="Orc" type="Node2D"]
+script = ExtResource("1_hu8b3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(-1, -7)
+position = Vector2(22, -7)
 sprite_frames = SubResource("SpriteFrames_sab3t")
 autoplay = "default"
 frame_progress = 0.944542
 
 [node name="Kilzone" parent="." instance=ExtResource("2_hu8b3")]
+collision_mask = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Kilzone"]
-position = Vector2(0, -8)
+position = Vector2(23, -8)
 shape = SubResource("CapsuleShape2D_dg8k4")
+
+[node name="RayCastRight" type="RayCast2D" parent="."]
+position = Vector2(23, -7)
+target_position = Vector2(13, 0)
+
+[node name="RayCastLeft" type="RayCast2D" parent="."]
+position = Vector2(23, -7)
+target_position = Vector2(-13, 0)
