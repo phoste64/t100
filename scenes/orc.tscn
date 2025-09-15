@@ -1,42 +1,34 @@
-[gd_scene load_steps=14 format=3 uid="uid://dmvgh2ma7glk1"]
+[gd_scene load_steps=12 format=3 uid="uid://dmvgh2ma7glk1"]
 
-[ext_resource type="Texture2D" uid="uid://eyvck30n2ood" path="res://assets/Tiny RPG Character Asset Pack -Demo Soldier&Orc/Tiny RPG Character Asset Pack -Demo Soldier&Orc/Orc/Orc_Walk.png" id="1_bfp0d"]
-[ext_resource type="Script" uid="uid://c3001407teapt" path="res://scripts/orc.gd" id="1_hu8b3"]
-[ext_resource type="PackedScene" uid="uid://dltl3ova4lrod" path="res://scenes/killzone.tscn" id="2_hu8b3"]
+[ext_resource type="Texture2D" uid="uid://cajogpgffmwt1" path="res://assets/Tiny RPG Character Asset Pack -Demo Soldier&Orc/Tiny RPG Character Asset Pack -Demo Soldier&Orc/Orc/Orc.png" id="1_bfp0d"]
+[ext_resource type="Script" uid="uid://mbswd863rdvq" path="res://orc.gd" id="1_hu8b3"]
+[ext_resource type="PackedScene" uid="uid://bk3gbc8660gy" path="res://scenes/kilzone.tscn" id="2_hu8b3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s5mlm"]
 atlas = ExtResource("1_bfp0d")
-region = Rect2(0, 33, 100, 33)
+region = Rect2(0, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nvs4g"]
 atlas = ExtResource("1_bfp0d")
-region = Rect2(100, 33, 100, 33)
+region = Rect2(100, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xme4o"]
 atlas = ExtResource("1_bfp0d")
-region = Rect2(200, 33, 100, 33)
+region = Rect2(200, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_duj3f"]
 atlas = ExtResource("1_bfp0d")
-region = Rect2(300, 33, 100, 33)
+region = Rect2(300, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_48uv6"]
 atlas = ExtResource("1_bfp0d")
-region = Rect2(400, 33, 100, 33)
+region = Rect2(400, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_33ppp"]
 atlas = ExtResource("1_bfp0d")
-region = Rect2(500, 33, 100, 33)
+region = Rect2(500, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_sab3t"]
-atlas = ExtResource("1_bfp0d")
-region = Rect2(600, 33, 100, 33)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dg8k4"]
-atlas = ExtResource("1_bfp0d")
-region = Rect2(700, 33, 100, 33)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_ivc2h"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_sab3t"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -56,42 +48,36 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_33ppp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_sab3t")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dg8k4")
 }],
 "loop": true,
 "name": &"default",
 "speed": 10.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bfp0d"]
-radius = 3.0
-height = 12.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dg8k4"]
+radius = 5.0
+height = 16.0
 
 [node name="Orc" type="Node2D"]
 script = ExtResource("1_hu8b3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -7)
-scale = Vector2(0.768125, 0.924244)
-sprite_frames = SubResource("SpriteFrames_ivc2h")
+position = Vector2(22, -7)
+sprite_frames = SubResource("SpriteFrames_sab3t")
 autoplay = "default"
-frame_progress = 0.486467
+frame_progress = 0.944542
 
-[node name="Killzone" parent="." instance=ExtResource("2_hu8b3")]
+[node name="Kilzone" parent="." instance=ExtResource("2_hu8b3")]
+collision_mask = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
-position = Vector2(0, -7)
-shape = SubResource("CapsuleShape2D_bfp0d")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Kilzone"]
+position = Vector2(23, -8)
+shape = SubResource("CapsuleShape2D_dg8k4")
 
-[node name="RayCastright" type="RayCast2D" parent="."]
-position = Vector2(0, -7)
-target_position = Vector2(10, 0)
+[node name="RayCastRight" type="RayCast2D" parent="."]
+position = Vector2(23, -7)
+target_position = Vector2(13, 0)
 
 [node name="RayCastLeft" type="RayCast2D" parent="."]
-position = Vector2(0, -7)
-target_position = Vector2(-10, 0)
+position = Vector2(23, -7)
+target_position = Vector2(-13, 0)
