@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://yrg5iijnfg3l" path="res://assets/brackeys_platformer_assets (5)/brackeys_platformer_assets/sprites/coin.png" id="1_mpr30"]
 [ext_resource type="Script" uid="uid://b3yrxdsw7btc2" path="res://scripts/coin.gd" id="1_y205e"]
 
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_6kyvv"]
 atlas = ExtResource("1_mpr30")
 region = Rect2(0, 0, 16, 16)
